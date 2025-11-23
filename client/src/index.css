@@ -23,3 +23,62 @@ html, body, #root {
 ::-webkit-scrollbar-thumb:hover {
   background: #aaa;
 }
+
+/* --- 新增的現代化動畫 --- */
+
+/* 列表項目進場動畫 */
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 骰子按鈕呼吸效果 */
+@keyframes pulse-glow {
+  0% { box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4); }
+  50% { box-shadow: 0 4px 25px rgba(255, 107, 107, 0.7); transform: scale(1.02); }
+  100% { box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4); }
+}
+
+/* 隱藏捲軸但保留功能 (讓分類滑動更好看) */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* 玻璃擬態背景模糊 */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+}
+
+/* --- 扭蛋機動畫特效 --- */
+
+/* 扭蛋搖晃動畫 */
+@keyframes gacha-shake {
+  0% { transform: rotate(0deg); }
+  25% { transform: rotate(15deg); }
+  50% { transform: rotate(0deg); }
+  75% { transform: rotate(-15deg); }
+  100% { transform: rotate(0deg); }
+}
+
+/* 開獎彈出動畫 */
+@keyframes pop-in {
+  0% { transform: scale(0); opacity: 0; }
+  80% { transform: scale(1.1); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* 背景遮罩淡入 */
+@keyframes fade-in-bg {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* 按鈕點擊波紋 */
+.gacha-option-btn:active {
+  transform: scale(0.95);
+}

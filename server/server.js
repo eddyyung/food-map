@@ -94,6 +94,32 @@ app.get('/api/place-details', async (req, res) => {
   }
 });
 
+// 4. ✨ 新增：圖片轉發 (Proxy)
+// 讓後端幫忙抓圖片，解決前端 API Key 網址限制導致圖片破圖的問題
+app.get('/api/photo', async (req, res) => {
+  const { photo_reference } = req.query;
+  if (!photo_reference) return res.status(400).send("Missing photo_reference");
+
+  try {
+    // 向 Google 請求圖片，並設定回傳類型為 'stream' (串流)
+    const response = await axios.get('https://maps.googleapis.com/maps/api/place/photo', {
+      params: {
+        maxwidth: 400, // 設定圖片寬度
+        photo_reference: photo_reference,
+        key: GOOGLE_API_KEY // 使用權限全開的後端 Key
+      },
+      responseType: 'stream' 
+    });
+
+    // 將 Google 回傳的圖片資料流，直接轉管 (pipe) 給前端
+    response.data.pipe(res);
+
+  } catch (error) {
+    console.error("Photo Proxy Error");
+    res.status(500).send("Error fetching image");
+  }
+});
+
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });
