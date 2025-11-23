@@ -13,7 +13,7 @@ const LIBRARIES = ["geometry"];
 
 // 如果是開發模式就用 localhost，上線後用環境變數設定的後端網址
 const BACKEND_URL = process.env.NODE_ENV === 'production' 
-  ? "https://您的後端專案名稱.onrender.com" // ⚠️ 這行等一下部署後端拿到網址再來填，暫時先留空
+  ? "https://food-map-backend-wuuu.onrender.com" // 部署後端網址
   : "http://localhost:5000";
 
 // --- 樣式 ---
