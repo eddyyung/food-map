@@ -1,0 +1,21 @@
+# 依賴套件
+node_modules/
+
+# 環境變數
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Build 輸出的靜態檔案 (部署時會由雲端自動產生，不需要上傳)
+build/
+dist/
+
+# 系統檔案
+.DS_Store
+Thumbs.db
+
+# 編輯器設定 (選用)
+.vscode/
+.idea/

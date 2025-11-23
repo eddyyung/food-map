@@ -1,0 +1,13 @@
+# 依賴套件 (絕對不要上傳，體積巨大)
+node_modules/
+
+# 環境變數 (絕對不要上傳，包含 API Key)
+.env
+
+# 系統檔案
+.DS_Store
+Thumbs.db
+
+# Log 紀錄檔
+*.log
+npm-debug.log
